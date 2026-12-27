@@ -9,7 +9,7 @@ DATA = Path(__file__).parent
 
 @st.cache_data
 def load_data():
-    orders = pd.read_csv(DATA/'orders.csv')
+    orders = pd.read_csv(DATA/'orders.zip', compression='zip')
     customers = pd.read_csv(DATA/'customers.csv')
     stores = pd.read_csv(DATA/'stores.csv')
     riders = pd.read_csv(DATA/'riders.csv')
