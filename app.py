@@ -15,7 +15,7 @@ def load_data():
     riders = pd.read_csv(DATA/'riders.csv')
     assignment = pd.read_csv(DATA/'experiment_assignment.csv')
     rider_cost = pd.read_csv(DATA/'cost_rider_by_hour.csv')
-    costs = json.loads((DATA/'cost_sheet.json').read_text())
+    costs = json.load(open(DATA/'cost_sheet.json'))
 
     raw_rows = len(orders)
     utc_rows = orders['created_at'].astype(str).str.endswith('Z').sum()
